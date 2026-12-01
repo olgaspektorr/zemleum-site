@@ -1,0 +1,130 @@
+* { box-sizing: border-box; }
+html { background: #061711; scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: #061711; }
+main { overflow: hidden; }
+.screen { position: relative; width: 100%; line-height: 0; }
+.screen > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
+.screen--hero {
+  position: relative;
+  display: grid;
+  place-items: start center;
+  background: #061711;
+  overflow: hidden;
+  isolation: isolate;
+}
+.screen--hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #061711 url("assets/zemleum-side-extension.png") center / cover no-repeat;
+  filter: brightness(.76) saturate(.9);
+  transform: scale(1.01);
+}
+.hero-frame {
+  position: relative;
+  z-index: 1;
+  width: min(100vw, calc(100svh * 1.7768));
+  aspect-ratio: 1672 / 941;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 2.8%, #000 97.2%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 2.8%, #000 97.2%, transparent 100%);
+}
+.hero-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.transition-shade {
+  position: absolute;
+  z-index: 1;
+  inset: 34% 0 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, transparent 0%, rgba(3,15,11,.08) 18%, rgba(3,15,11,.42) 58%, rgba(3,15,11,.9) 88%, #061711 100%);
+}
+.hotspot { position: absolute; z-index: 3; display: block; margin: 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
+.hotspot:focus-visible { outline: 3px solid #dfff38; outline-offset: 3px; border-radius: 999px; }
+.hero-presentation { left: 84%; top: 3.2%; width: 12.8%; height: 5.4%; }
+.hero-main-presentation {
+  left: 33.4%;
+  top: 56.4%;
+  width: 33%;
+  height: 9.2%;
+  overflow: hidden;
+  isolation: isolate;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(207, 245, 70, .035);
+  box-shadow:
+    0 10px 22px rgba(77, 116, 0, .22),
+    0 0 22px rgba(215, 255, 66, .36),
+    0 0 42px rgba(181, 241, 20, .15);
+  animation: cta-breathe 3.2s ease-in-out infinite;
+  transform-origin: 50% 55%;
+  will-change: transform, filter;
+}
+.hero-main-presentation::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 28%, rgba(255,255,255,.23) 48%, rgba(255,255,255,.06) 56%, transparent 72%);
+  transform: translateX(-130%);
+  animation: cta-shimmer 4.8s ease-in-out infinite 1.1s;
+}
+.hero-main-presentation::after {
+  content: none;
+}
+.hero-main-presentation:hover {
+  animation: none;
+  transform: translateY(-2px) scale(1.018);
+  box-shadow:
+    0 13px 26px rgba(77, 116, 0, .28),
+    0 0 27px rgba(220, 255, 74, .52),
+    0 0 52px rgba(181, 241, 20, .22);
+}
+.hero-main-presentation:active {
+  animation: none;
+  transform: translateY(2px) scale(.992);
+  box-shadow:
+    0 5px 13px rgba(77, 116, 0, .2),
+    0 0 18px rgba(215, 255, 66, .38);
+}
+@keyframes cta-breathe {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1px) scale(1.008); }
+}
+@keyframes cta-shimmer {
+  0%, 50% { transform: translateX(-130%); opacity: 0; }
+  58% { opacity: .9; }
+  78%, 100% { transform: translateX(130%); opacity: 0; }
+}
+.contact-name { left: 4.3%; top: 45.2%; width: 24.7%; height: 12.1%; }
+.contact-phone { left: 30.6%; top: 45.2%; width: 21%; height: 12.1%; }
+.contact-telegram { left: 53.3%; top: 45.2%; width: 20.5%; height: 12.1%; }
+.contact-consent { left: 75.3%; top: 45.2%; width: 20.9%; height: 12.1%; }
+.contact-consent input { position: absolute; opacity: 0; pointer-events: none; }
+.contact-consent span { position: absolute; left: 10.8%; top: 27%; width: 8.5%; aspect-ratio: 1; border-radius: 10%; }
+.contact-consent input:checked + span::after { content: ""; position: absolute; inset: 15%; border-right: max(2px, .12vw) solid #dfff38; border-bottom: max(2px, .12vw) solid #dfff38; transform: rotate(45deg) translate(-8%, -12%); }
+.screen--contacts::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 12%;
+  pointer-events: none;
+  background: linear-gradient(to bottom, #061711 0%, rgba(6,23,17,.72) 30%, transparent 100%);
+}
+@media (max-width: 700px) {
+  .screen--hero { min-height: 0; }
+  .hero-frame { width: 100vw; }
+  .screen--contacts { overflow-x: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-main-presentation,
+  .hero-main-presentation::before { animation: none; }
+}
