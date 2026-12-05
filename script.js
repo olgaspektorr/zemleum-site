@@ -16,17 +16,19 @@ document.querySelectorAll("[data-rutube]").forEach((link) => {
   });
 });
 
-const phone = document.querySelector(".contact-phone");
-const telegram = document.querySelector(".contact-telegram");
-phone.addEventListener("click", (event) => {
-  if (!PHONE_URL) event.preventDefault();
-  else phone.href = PHONE_URL;
+document.querySelectorAll(".contact-phone").forEach((phone) => {
+  phone.addEventListener("click", (event) => {
+    if (!PHONE_URL) event.preventDefault();
+    else phone.href = PHONE_URL;
+  });
 });
-telegram.addEventListener("click", (event) => {
-  if (!TELEGRAM_URL) event.preventDefault();
-  else {
-    telegram.href = TELEGRAM_URL;
-    telegram.target = "_blank";
-    telegram.rel = "noopener noreferrer";
-  }
+document.querySelectorAll(".contact-telegram, [data-telegram]").forEach((telegram) => {
+  telegram.addEventListener("click", (event) => {
+    if (!TELEGRAM_URL) event.preventDefault();
+    else {
+      telegram.href = TELEGRAM_URL;
+      telegram.target = "_blank";
+      telegram.rel = "noopener noreferrer";
+    }
+  });
 });

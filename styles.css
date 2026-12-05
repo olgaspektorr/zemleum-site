@@ -2,6 +2,8 @@
 html { background: #061711; scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: #061711; }
 main { overflow: hidden; }
+.mobile-hero,
+.mobile-contacts { display: none; }
 .screen { position: relative; width: 100%; line-height: 0; }
 .screen > img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; }
 .screen--hero {
@@ -119,9 +121,194 @@ main { overflow: hidden; }
   background: linear-gradient(to bottom, #061711 0%, rgba(6,23,17,.72) 30%, transparent 100%);
 }
 @media (max-width: 700px) {
-  .screen--hero { min-height: 0; }
-  .hero-frame { width: 100vw; }
-  .screen--contacts { overflow-x: auto; }
+  body { color: #fff; font-family: Arial, Helvetica, sans-serif; }
+  .hero-frame,
+  .screen--contacts > img,
+  .screen--contacts > .hotspot { display: none; }
+
+  .screen--hero {
+    display: block;
+    min-height: 1480px;
+    background: #061711;
+  }
+  .screen--hero::before { display: none; }
+  .mobile-hero {
+    position: relative;
+    display: flex;
+    min-height: 1480px;
+    padding: 22px 18px 150px;
+    flex-direction: column;
+    background:
+      linear-gradient(to bottom, rgba(1,16,13,.08) 0%, rgba(1,16,13,.16) 32%, rgba(1,16,13,.58) 64%, #061711 100%),
+      url("assets/zemleum-mobile-hero-bg.png") center top / cover no-repeat;
+    isolation: isolate;
+    line-height: 1.15;
+  }
+  .mobile-topbar { display: flex; align-items: center; justify-content: space-between; }
+  .mobile-menu { display: grid; width: 40px; gap: 7px; }
+  .mobile-menu i { display: block; height: 2px; border-radius: 2px; background: rgba(255,255,255,.92); }
+  .mobile-top-cta {
+    display: flex;
+    min-height: 42px;
+    padding: 0 17px;
+    gap: 12px;
+    align-items: center;
+    border-radius: 999px;
+    color: #07120d;
+    background: rgba(255,255,255,.9);
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+  .mobile-top-cta span { font-size: 20px; }
+  .mobile-hero__copy { margin-top: 58px; }
+  .mobile-kicker {
+    margin: 0 0 12px;
+    color: rgba(255,255,255,.94);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .27em;
+    line-height: 1.55;
+    text-transform: uppercase;
+  }
+  .mobile-hero h1 {
+    margin: 0 -2px 8px;
+    font-size: clamp(56px, 18.5vw, 88px);
+    font-weight: 900;
+    letter-spacing: -.075em;
+    line-height: .96;
+    text-shadow: 0 7px 12px rgba(0,0,0,.4);
+  }
+  .mobile-hero h1 span {
+    color: #d7f46a;
+    text-shadow: 0 7px 12px rgba(0,0,0,.4), 0 0 22px rgba(204,255,54,.18);
+  }
+  .mobile-hero h2 {
+    margin: 0;
+    font-size: clamp(29px, 9.2vw, 43px);
+    font-weight: 500;
+    letter-spacing: -.035em;
+    line-height: 1.03;
+  }
+  .mobile-hero h2 strong { font-weight: 800; }
+  .mobile-lead {
+    max-width: 340px;
+    margin: 22px 0 0;
+    color: rgba(255,255,255,.9);
+    font-size: 17px;
+    line-height: 1.42;
+  }
+  .mobile-expertise {
+    margin: 16px 0 0;
+    color: rgba(255,255,255,.68);
+    font-size: 12px;
+  }
+  .mobile-main-cta {
+    position: relative;
+    display: flex;
+    width: 100%;
+    min-height: 66px;
+    margin-top: 28px;
+    padding: 0 22px;
+    align-items: center;
+    justify-content: space-between;
+    overflow: hidden;
+    border: 1px solid rgba(241,255,170,.82);
+    border-radius: 999px;
+    color: #10180a;
+    background: linear-gradient(180deg, #eff9b1 0%, #b8df3a 49%, #7fa710 100%);
+    box-shadow: inset 0 3px 4px rgba(255,255,255,.72), inset 0 -6px 12px rgba(62,95,0,.28), 0 8px 0 rgba(68,94,0,.65), 0 0 30px rgba(211,255,56,.66);
+    font-size: 18px;
+    font-weight: 800;
+    text-decoration: none;
+    animation: mobile-cta-breathe 3s ease-in-out infinite;
+  }
+  .mobile-main-cta b { font-size: 25px; }
+  .mobile-services { display: grid; margin-top: auto; gap: 13px; }
+  .mobile-service {
+    display: grid;
+    min-height: 112px;
+    padding: 18px 20px;
+    grid-template-columns: 58px 1fr;
+    gap: 16px;
+    align-items: center;
+    border: 1px solid rgba(225,243,173,.48);
+    border-radius: 26px;
+    color: rgba(255,255,255,.94);
+    background: linear-gradient(115deg, rgba(7,31,23,.9), rgba(38,59,38,.55));
+    box-shadow: inset 0 1px rgba(255,255,255,.18), 0 0 18px rgba(216,255,80,.11);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.18;
+    backdrop-filter: blur(7px);
+  }
+  .mobile-service__icon { color: #dfff38; font-size: 52px; font-weight: 300; line-height: 1; text-align: center; }
+  .mobile-service__icon--chart { font-size: 44px; }
+
+  .screen--contacts {
+    min-height: 100svh;
+    overflow: hidden;
+    background: #061711;
+  }
+  .screen--contacts::before { display: none; }
+  .mobile-contacts {
+    position: relative;
+    display: block;
+    min-height: 100svh;
+    padding: 70px 18px 240px;
+    background:
+      linear-gradient(to bottom, rgba(1,15,12,.28), rgba(1,15,12,.03) 70%, rgba(1,15,12,.22)),
+      url("assets/zemleum-mobile-contacts-bg.png") center / cover no-repeat;
+    line-height: 1.15;
+  }
+  .mobile-contacts h2 {
+    margin: 0 0 42px;
+    font-size: clamp(44px, 13vw, 62px);
+    font-weight: 900;
+    letter-spacing: -.05em;
+    line-height: .98;
+    text-transform: uppercase;
+    text-shadow: 0 5px 12px rgba(0,0,0,.4);
+  }
+  .mobile-contacts h2 span { color: #d6ef65; }
+  .mobile-contact-list { display: grid; gap: 14px; }
+  .mobile-contact-control {
+    display: grid;
+    min-height: 72px;
+    padding: 12px 18px;
+    grid-template-columns: 44px 1fr auto;
+    gap: 12px;
+    align-items: center;
+    border: 1px solid rgba(226,242,173,.5);
+    border-radius: 24px;
+    color: #fff;
+    background: rgba(12,40,28,.62);
+    box-shadow: inset 0 1px rgba(255,255,255,.16), 0 0 16px rgba(213,255,70,.12);
+    text-decoration: none;
+    backdrop-filter: blur(8px);
+  }
+  .mobile-contact-icon { color: #dfff38; font-size: 31px; line-height: 1; text-align: center; }
+  .mobile-contact-control input[type="text"],
+  .mobile-contact-control input[type="tel"] {
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    color: #fff;
+    background: transparent;
+    font: 600 17px/1.2 Arial, Helvetica, sans-serif;
+  }
+  .mobile-contact-control input::placeholder { color: rgba(255,255,255,.9); opacity: 1; }
+  .mobile-contact-link { font-size: 18px; font-weight: 700; }
+  .mobile-contact-link b { font-size: 25px; }
+  .mobile-consent { grid-template-columns: 32px 1fr; min-height: 84px; font-size: 15px; line-height: 1.3; }
+  .mobile-consent input { position: absolute; opacity: 0; }
+  .mobile-consent i { width: 26px; height: 26px; border: 2px solid rgba(223,255,56,.7); border-radius: 7px; }
+  .mobile-consent input:checked + i::after { content: "✓"; display: block; color: #dfff38; font-size: 24px; line-height: 20px; text-align: center; }
+  @keyframes mobile-cta-breathe {
+    0%, 100% { transform: scale(1); filter: brightness(1); }
+    50% { transform: scale(1.018); filter: brightness(1.07); }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
