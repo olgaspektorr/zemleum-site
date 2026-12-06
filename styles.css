@@ -1,3 +1,10 @@
+@font-face {
+  font-family: "Zemleum Display";
+  src: url("assets/Montserrat-Variable.ttf") format("truetype");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
 * { box-sizing: border-box; }
 html { background: #061711; scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; background: #061711; }
@@ -179,9 +186,10 @@ main { overflow: hidden; }
   }
   .mobile-hero h1 {
     margin: 0 -2px 8px;
-    font-size: clamp(49px, 15vw, 72px);
+    font-family: "Zemleum Display", Arial, sans-serif;
+    font-size: clamp(48px, 14.4vw, 70px);
     font-weight: 900;
-    letter-spacing: -.075em;
+    letter-spacing: -.08em;
     line-height: .96;
     text-shadow: 0 7px 12px rgba(0,0,0,.4);
   }
@@ -269,6 +277,7 @@ main { overflow: hidden; }
   }
   .mobile-contacts h2 {
     margin: 0 0 42px;
+    font-family: "Zemleum Display", Arial, sans-serif;
     font-size: clamp(44px, 13vw, 62px);
     font-weight: 900;
     letter-spacing: -.05em;
