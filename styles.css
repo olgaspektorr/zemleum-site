@@ -243,6 +243,7 @@ main { overflow: hidden; }
   .mobile-kicker {
     margin: 0 0 12px;
     color: rgba(255,255,255,.94);
+    font-family: "Zemleum Display", Arial, sans-serif;
     font-size: 12px;
     font-weight: 600;
     letter-spacing: .27em;
@@ -254,32 +255,49 @@ main { overflow: hidden; }
     font-family: "Zemleum Display", Arial, sans-serif;
     font-size: clamp(48px, 14.4vw, 70px);
     font-weight: 900;
-    letter-spacing: -.08em;
+    letter-spacing: .005em;
     line-height: .96;
-    text-shadow: 0 7px 12px rgba(0,0,0,.4);
+    background: linear-gradient(180deg, #fff 0%, #fff 38%, #e8e9e9 62%, #a9adac 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 7px 5px rgba(0,0,0,.42));
   }
   .mobile-hero h1 span {
-    color: #d7f46a;
-    text-shadow: 0 7px 12px rgba(0,0,0,.4), 0 0 22px rgba(204,255,54,.18);
+    display: inline-block;
+    background: linear-gradient(180deg, #f8ffb2 0%, #efff91 22%, #d7f463 52%, #a8cf3c 76%, #6f941b 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 10px rgba(204,255,54,.14));
   }
   .mobile-hero h2 {
     margin: 0;
+    font-family: "Zemleum Display", Arial, sans-serif;
     font-size: clamp(27px, 7.8vw, 38px);
-    font-weight: 500;
-    letter-spacing: -.035em;
+    font-weight: 560;
+    letter-spacing: -.02em;
     line-height: 1.03;
+    background: linear-gradient(180deg, #fff 0%, #fff 58%, #d1d4d3 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 4px rgba(0,0,0,.28));
   }
-  .mobile-hero h2 strong { font-weight: 800; }
+  .mobile-hero h2 strong { font-weight: 780; }
   .mobile-lead {
     max-width: 340px;
     margin: 22px 0 0;
     color: rgba(255,255,255,.9);
+    font-family: "Zemleum Display", Arial, sans-serif;
     font-size: 17px;
+    font-weight: 430;
     line-height: 1.42;
   }
   .mobile-expertise {
     margin: 16px 0 0;
     color: rgba(255,255,255,.68);
+    font-family: "Zemleum Display", Arial, sans-serif;
     font-size: 12px;
   }
   .mobile-main-cta {
