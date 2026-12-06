@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="ЗЕМЛЕУМ — инвестиции в землю в Москве и Подмосковье">
   <title>ЗЕМЛЕУМ — инвестиции в землю</title>
-  <link rel="stylesheet" href="styles.css?v=20261206-form">
+  <link rel="stylesheet" href="styles.css?v=20261206-desktop-form">
 </head>
 <body>
   <main>
@@ -41,13 +41,23 @@
     </section>
     <section class="screen screen--contacts" aria-label="Связаться с нами">
       <img src="assets/zemleum-contacts.png" alt="Связаться с нами: имя, телефон, Telegram и согласие на обработку персональных данных.">
-      <button class="hotspot contact-name" type="button" data-open-lead aria-label="Оставить заявку"></button>
-      <a class="hotspot contact-phone" href="#" data-open-lead aria-label="Оставить телефон"></a>
-      <a class="hotspot contact-telegram" href="#" data-open-lead aria-label="Оставить Telegram"></a>
-      <label class="hotspot contact-consent" aria-label="Согласие на обработку персональных данных">
-        <input type="checkbox">
-        <span></span>
-      </label>
+      <form class="desktop-contact-form" data-lead-form novalidate>
+        <label class="desktop-contact-field contact-name">
+          <input type="text" name="name" autocomplete="name" placeholder=" " aria-label="Как к вам обращаться" required>
+        </label>
+        <label class="desktop-contact-field contact-phone">
+          <input type="tel" name="phone" autocomplete="tel" placeholder=" " aria-label="Телефон" required>
+        </label>
+        <label class="desktop-contact-field contact-telegram">
+          <input type="text" name="telegram" autocomplete="off" placeholder=" " aria-label="Telegram" required>
+        </label>
+        <label class="desktop-contact-consent contact-consent" aria-label="Согласие на обработку персональных данных">
+          <input type="checkbox" name="consent" required>
+          <span></span>
+        </label>
+        <button class="desktop-submit" type="submit">Отправить заявку</button>
+        <p class="desktop-form-status lead-form-status" aria-live="polite"></p>
+      </form>
       <div class="mobile-contacts">
         <h2>Связаться <span>с нами</span></h2>
         <form class="mobile-contact-list" data-lead-form novalidate>
@@ -87,6 +97,6 @@
       <p class="lead-form-status" aria-live="polite"></p>
     </form>
   </dialog>
-  <script src="script.js?v=20261206-form"></script>
+  <script src="script.js?v=20261206-desktop-form"></script>
 </body>
 </html>
