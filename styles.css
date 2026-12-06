@@ -121,6 +121,8 @@ main { overflow: hidden; }
   background: linear-gradient(to bottom, #061711 0%, rgba(6,23,17,.72) 30%, transparent 100%);
 }
 @media (max-width: 700px) {
+  html,
+  body { max-width: 100%; overflow-x: hidden; }
   body { color: #fff; font-family: Arial, Helvetica, sans-serif; }
   .hero-frame,
   .screen--contacts > img,
@@ -135,9 +137,12 @@ main { overflow: hidden; }
   .mobile-hero {
     position: relative;
     display: flex;
+    width: 100%;
+    max-width: 100%;
     min-height: 1480px;
     padding: 22px 18px 150px;
     flex-direction: column;
+    overflow: hidden;
     background:
       linear-gradient(to bottom, rgba(1,16,13,.08) 0%, rgba(1,16,13,.16) 32%, rgba(1,16,13,.58) 64%, #061711 100%),
       url("assets/zemleum-mobile-hero-bg.png") center top / cover no-repeat;
@@ -162,7 +167,7 @@ main { overflow: hidden; }
     text-transform: uppercase;
   }
   .mobile-top-cta span { font-size: 20px; }
-  .mobile-hero__copy { margin-top: 58px; }
+  .mobile-hero__copy { min-width: 0; margin-top: 58px; }
   .mobile-kicker {
     margin: 0 0 12px;
     color: rgba(255,255,255,.94);
@@ -174,7 +179,7 @@ main { overflow: hidden; }
   }
   .mobile-hero h1 {
     margin: 0 -2px 8px;
-    font-size: clamp(56px, 18.5vw, 88px);
+    font-size: clamp(49px, 15vw, 72px);
     font-weight: 900;
     letter-spacing: -.075em;
     line-height: .96;
@@ -186,7 +191,7 @@ main { overflow: hidden; }
   }
   .mobile-hero h2 {
     margin: 0;
-    font-size: clamp(29px, 9.2vw, 43px);
+    font-size: clamp(27px, 7.8vw, 38px);
     font-weight: 500;
     letter-spacing: -.035em;
     line-height: 1.03;
