@@ -290,7 +290,7 @@ main { overflow: hidden; }
     margin-top: 28px;
     padding: 0 22px;
     align-items: center;
-    justify-content: space-between;
+    justify-content: center;
     overflow: hidden;
     border: 1px solid rgba(241,255,170,.82);
     border-radius: 999px;
@@ -302,7 +302,8 @@ main { overflow: hidden; }
     text-decoration: none;
     animation: mobile-cta-breathe 3s ease-in-out infinite;
   }
-  .mobile-play-icon { width: 28px; height: 28px; flex: 0 0 auto; fill: #11180a; }
+  .mobile-main-cta > span { width: 100%; text-align: center; }
+  .mobile-play-icon { position: absolute; right: 22px; width: 28px; height: 28px; fill: #11180a; }
   .mobile-services { display: grid; margin-top: auto; gap: 13px; }
   .mobile-service-image { display: block; width: 100%; height: auto; border-radius: 26px; user-select: none; -webkit-user-drag: none; }
 
@@ -376,7 +377,18 @@ main { overflow: hidden; }
   }
   .mobile-contact-control--consent input { position: absolute; left: 9%; top: 26%; width: 15%; height: 48%; opacity: 0; cursor: pointer; }
   .mobile-consent-check { position: absolute; left: 10.5%; top: 31%; width: 10%; aspect-ratio: 1; pointer-events: none; }
-  .mobile-contact-control--consent input:checked + .mobile-consent-check::after { content: ""; position: absolute; inset: 5% 22% 20% 28%; border-right: 3px solid #dfff38; border-bottom: 3px solid #dfff38; transform: rotate(45deg); }
+  .mobile-contact-control--consent input:checked + .mobile-consent-check::after {
+    content: "";
+    position: absolute;
+    left: 27%;
+    top: 3%;
+    width: 38%;
+    height: 62%;
+    border-right: 3px solid #dfff38;
+    border-bottom: 3px solid #dfff38;
+    transform: rotate(45deg);
+    transform-origin: 50% 50%;
+  }
   .mobile-submit {
     min-height: 64px;
     margin-top: 8px;
